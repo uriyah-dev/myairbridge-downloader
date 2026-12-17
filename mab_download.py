@@ -285,6 +285,35 @@ def main() -> int:
         )
         link = dl_resp.get("data", {}).get("link")
         if not link:
+            # Refresh session & ticket once in case long transfers expired the ticket
+            sess_resp = mab_api_post(f"{api_host}/common/GetSession/", "GetSession", {})
+            session_id = sess_resp.get("data", {}).get("id") or session_id
+            ticket_resp = mab_api_post(
+                f"{dl_host}/api/CreateTicket2/",
+                "CreateTicket2",
+                {
+                    "files_map": files_map,
+                    "password": args.password,
+                    "src": 6,
+                    "srcId": transfer_id,
+                },
+                session_id=session_id,
+            )
+            ticket = ticket_resp.get("data", {}).get("ticket") or ticket
+            dl_resp = mab_api_post(
+                f"{dl_host}/api/createDownload/",
+                "createDownload",
+                {
+                    "channel": "",
+                    "content_id": fid,
+                    "download_type": "file",
+                    "source": "html5_beta",
+                    "ticket": ticket,
+                },
+                session_id=session_id,
+            )
+            link = dl_resp.get("data", {}).get("link")
+        if not link:
             print(f"Error: Failed to get download link for {fname}", file=sys.stderr)
             print(json.dumps(dl_resp, indent=2), file=sys.stderr)
             return 1
