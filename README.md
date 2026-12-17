@@ -24,6 +24,34 @@ Downloading large transfers (e.g. camera footage, multi-GB archives) through a w
 
 ## Usage
 
+### Interactive Terminal UI (`mab_tui.py`)
+
+Run the zero-dependency `curses` TUI to browse folders, pick specific files/folders to download, check selected size vs. free drive space in real time, and watch live per-file and per-folder percentages:
+
+```bash
+python3 mab_tui.py
+```
+
+Or pass the URL and destination directly:
+
+```bash
+python3 mab_tui.py "https://mab.to/t/AbCdEf12345/eu2" -o "/Volumes/ExternalSSD/downloads"
+```
+
+**TUI Controls:**
+
+| Key | Action |
+| --- | --- |
+| `↑` / `↓` (or `j` / `k`) | Move cursor |
+| `Space` | Toggle select file or entire folder (`[x]` / `[-]` / `[ ]`) |
+| `Enter` / `→` / `←` | Expand / collapse folder |
+| `a` / `n` | Select all / select none |
+| `o` | Change destination directory |
+| `d` | Start downloading selected files |
+| `q` | Cancel active download / quit |
+
+### Direct CLI (`mab_download.py`)
+
 ```bash
 python3 mab_download.py "https://mab.to/t/<TRANSFER_ID>/<LOCATION>" -o "/Volumes/YourExternalDrive/folder"
 ```
